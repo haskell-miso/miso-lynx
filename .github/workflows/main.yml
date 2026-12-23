@@ -31,3 +31,41 @@ jobs:
 
      - name: Nix garbage collect
        run: nix-collect-garbage -d
+
+  # The website (site/, https://lynx.haskell-miso.org/), with the miso tool:
+  # miso run renders its pages, and miso docs writes miso's API reference
+  # (site/api.sh), whose viewer needs emcc.  deploy-site publishes it.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+     - uses: actions/checkout@v5
+     - uses: haskell-miso/setup-miso/emscripten@v1
+     - uses: haskell-miso/setup-miso@v1
+       with:
+         working-directory: site
+         build: 'false'
+         test: 'false'
+         emscripten: none
+     - name: Build the website
+       run: site/build.sh
+     - uses: actions/upload-pages-artifact@v5
+       with:
+         path: site/public
+
+  # The website on GitHub Pages, from master
+  deploy-site:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+     - id: deployment
+       uses: actions/deploy-pages@v5

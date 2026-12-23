@@ -1,0 +1,12 @@
+# The website (https://lynx.haskell-miso.org/): a program for this machine,
+# which renders the landing page and the docs to public/.  build.sh makes the
+# site.
+name: site
+version: 0.1.0
+main: Main
+source-dirs: [app]
+dependencies:
+  # ssr: text is HTML-escaped as the pages are rendered; text: miso's strings
+  # are Text (a native program has no JavaScript strings)
+  - name: miso
+    flags: ssr text
