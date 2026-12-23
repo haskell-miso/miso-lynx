@@ -9,28 +9,18 @@ env:
   ACTIONS_ALLOW_UNSECURE_COMMANDS: true
 
 jobs:
+  # The counter example (examples/), with the miso tool: MicroHs compiles
+  # it, and rspeedy bundles it into dist/main.lynx.bundle.  emscripten is
+  # asked for by name, as setup-miso only sets it up by itself for a browser
+  # target.
   build:
     runs-on: ubuntu-latest
     steps:
-     - uses: DeterminateSystems/nix-installer-action@main
-     - uses: actions/checkout@v3.5.3
-     - name: Cancel Previous Runs
-       uses: styfle/cancel-workflow-action@0.9.1
+     - uses: actions/checkout@v5
+     - uses: haskell-miso/setup-miso@v1
        with:
-         access_token: ${{ github.token }}
-     - uses: cachix/cachix-action@v16
-       with:
-         name: haskell-miso-cachix
-         authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-
-     - name: (JS) miso-lynx counter example (GHC-JS native, LynxJS dual-thread)
-       run: nix build .#miso-lynx-examples -L
-
-     - name: Bundle the counter example (mkLynxBundle)
-       run: nix build .#counter-bundle -L
-
-     - name: Nix garbage collect
-       run: nix-collect-garbage -d
+         working-directory: examples
+         emscripten: latest
 
   # The website (site/, https://lynx.haskell-miso.org/), with the miso tool:
   # miso run renders its pages, and miso docs writes miso's API reference

@@ -22,6 +22,11 @@ TAGS
 tags
 .direnv
 
+# the miso tool
+.miso/
+.mhscache
+.miso-build.log
+
 # js
 package-lock.json
 node_modules/
