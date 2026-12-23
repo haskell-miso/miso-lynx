@@ -77,7 +77,7 @@ shell root path title description cls body =
       , H.meta_ [ textProp "property" "og:image:type", P.content_ "image/png" ]
       , H.meta_ [ textProp "property" "og:image:width", P.content_ "1200" ]
       , H.meta_ [ textProp "property" "og:image:height", P.content_ "630" ]
-      , H.meta_ [ textProp "property" "og:image:alt", P.content_ "Native mobile apps, written in Haskell." ]
+      , H.meta_ [ textProp "property" "og:image:alt", P.content_ "miso and LynxJS: native mobile apps, written in Haskell, for iOS, Android and HarmonyOS." ]
       , H.meta_ [ P.name_ "twitter:card", P.content_ "summary_large_image" ]
       , H.meta_ [ P.name_ "twitter:site", P.content_ "@haskell_miso" ]
       -- haskell-miso.org's icons
