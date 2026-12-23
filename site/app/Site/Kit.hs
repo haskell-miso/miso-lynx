@@ -72,7 +72,13 @@ shell root path title description cls body =
       , H.meta_ [ textProp "property" "og:url", P.content_ (site <> path) ]
       , H.meta_ [ textProp "property" "og:type", P.content_ "website" ]
       , H.meta_ [ textProp "property" "og:site_name", P.content_ "miso for LynxJS" ]
-      , H.meta_ [ P.name_ "twitter:card", P.content_ "summary" ]
+      -- the picture of a shared link: static/og-image.png, by its full URL
+      , H.meta_ [ textProp "property" "og:image", P.content_ (site <> "og-image.png") ]
+      , H.meta_ [ textProp "property" "og:image:type", P.content_ "image/png" ]
+      , H.meta_ [ textProp "property" "og:image:width", P.content_ "1200" ]
+      , H.meta_ [ textProp "property" "og:image:height", P.content_ "630" ]
+      , H.meta_ [ textProp "property" "og:image:alt", P.content_ "Native mobile apps, written in Haskell." ]
+      , H.meta_ [ P.name_ "twitter:card", P.content_ "summary_large_image" ]
       , H.meta_ [ P.name_ "twitter:site", P.content_ "@haskell_miso" ]
       -- haskell-miso.org's icons
       , H.link_ [ P.rel_ "icon", P.href_ (root <> "favicon.svg"), P.type_ "image/svg+xml" ]
