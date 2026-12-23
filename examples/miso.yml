@@ -8,4 +8,4 @@ target: lynx
 # miso, with its native flag on
 dependencies:
   - name: miso
-    flags: -template-haskell -aeson native -production -ssr -benchmark -text
+    flags: native
