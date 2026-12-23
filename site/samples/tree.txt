@@ -1,0 +1,10 @@
+my-app/
+├── miso.yml            the project: target, dependencies
+├── app/
+│   └── Main.hs         the app
+├── package.json        LynxJS's bundler, pinned
+├── lynx.config.mjs     the bundler's entry and plugin
+├── android/            the Android app that loads the bundle
+├── ios/                the iOS app
+├── harmony/            the HarmonyOS app
+└── README.md

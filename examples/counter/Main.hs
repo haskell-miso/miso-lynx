@@ -4,9 +4,6 @@
 {-# LANGUAGE OverloadedStrings           #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving  #-}
 {-# LANGUAGE StaticPointers              #-}
-{-# LANGUAGE DeriveGeneric               #-}
-{-# LANGUAGE DeriveAnyClass              #-}
-{-# LANGUAGE DerivingStrategies          #-}
 -----------------------------------------------------------------------------
 module Main where
 -----------------------------------------------------------------------------
@@ -17,14 +14,11 @@ import           Miso.Native.Element.View.Event (onTap)
 import           Miso.Lens
 import           Miso.String
 import qualified Miso.CSS as CSS
-import           Miso.JSON (ToJSON, FromJSON)
-import           GHC.Generics (Generic)
+import           Miso.JSON (ToJSON (..), FromJSON (..), withText)
 -----------------------------------------------------------------------------
 -- | Application model
 newtype Model = Model { _value :: Int }
-  deriving stock (Show, Eq, Generic)
-  deriving anyclass (ToJSON, FromJSON)
-  deriving newtype (ToMisoString)
+  deriving (Show, Eq, ToJSON, FromJSON, ToMisoString)
 -----------------------------------------------------------------------------
 value :: Lens Model Int
 value = lens _value $ \m v -> m { _value = v }
@@ -32,8 +26,19 @@ value = lens _value $ \m v -> m { _value = v }
 data Action
   = AddOne
   | SubtractOne
-  deriving stock (Show, Eq, Generic)
-  deriving anyclass (ToJSON, FromJSON)
+  deriving (Show, Eq)
+-----------------------------------------------------------------------------
+-- | Written by hand: MicroHs (the miso tool's compiler) has no Generic to
+-- derive them from
+instance ToJSON Action where
+  toJSON AddOne      = toJSON ("add" :: MisoString)
+  toJSON SubtractOne = toJSON ("subtract" :: MisoString)
+-----------------------------------------------------------------------------
+instance FromJSON Action where
+  parseJSON = withText "Action" $ \case
+    "add"      -> pure AddOne
+    "subtract" -> pure SubtractOne
+    _          -> fail "Action: unknown action"
 -----------------------------------------------------------------------------
 -- | Entry point for a native miso application
 main :: IO ()

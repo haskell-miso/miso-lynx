@@ -1,0 +1,11 @@
+name: my-app
+version: 0.1.0
+main: Main
+source-dirs: [app]
+# lynx: JavaScript for Lynx (needs emcc), which miso build bundles (with
+# node) into dist/main.lynx.bundle, for the apps in ios/, android/, harmony/
+target: lynx
+# miso for Lynx: the miso of this release of the tool, with its native flag on
+dependencies:
+  - name: miso
+    flags: -template-haskell -aeson native -production -ssr -benchmark -text

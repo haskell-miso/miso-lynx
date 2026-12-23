@@ -9,25 +9,53 @@ env:
   ACTIONS_ALLOW_UNSECURE_COMMANDS: true
 
 jobs:
+  # The counter example (examples/), with the miso tool: MicroHs compiles
+  # it, and rspeedy bundles it into dist/main.lynx.bundle.  emscripten is
+  # asked for by name, as setup-miso only sets it up by itself for a browser
+  # target.
   build:
     runs-on: ubuntu-latest
     steps:
-     - uses: DeterminateSystems/nix-installer-action@main
-     - uses: actions/checkout@v3.5.3
-     - name: Cancel Previous Runs
-       uses: styfle/cancel-workflow-action@0.9.1
+     - uses: actions/checkout@v5
+     - uses: haskell-miso/setup-miso@v1
        with:
-         access_token: ${{ github.token }}
-     - uses: cachix/cachix-action@v16
+         working-directory: examples
+         emscripten: latest
+
+  # The website (site/, https://lynx.haskell-miso.org/), with the miso tool:
+  # miso run renders its pages, and miso docs writes miso's API reference
+  # (site/api.sh), whose viewer needs emcc.  deploy-site publishes it.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+     - uses: actions/checkout@v5
+     - uses: haskell-miso/setup-miso/emscripten@v1
+     - uses: haskell-miso/setup-miso@v1
        with:
-         name: haskell-miso-cachix
-         authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+         working-directory: site
+         build: 'false'
+         test: 'false'
+         emscripten: none
+     - name: Build the website
+       run: site/build.sh
+     - uses: actions/upload-pages-artifact@v5
+       with:
+         path: site/public
 
-     - name: (JS) miso-lynx counter example (GHC-JS native, LynxJS dual-thread)
-       run: nix build .#miso-lynx-examples -L
-
-     - name: Bundle the counter example (mkLynxBundle)
-       run: nix build .#counter-bundle -L
-
-     - name: Nix garbage collect
-       run: nix-collect-garbage -d
+  # The website on GitHub Pages, from master
+  deploy-site:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+     - id: deployment
+       uses: actions/deploy-pages@v5

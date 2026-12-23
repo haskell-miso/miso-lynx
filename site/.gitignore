@@ -1,0 +1,8 @@
+public/
+dist/
+.miso/
+.mhscache
+.miso-build.log
+dist-mcabal/
+# the pages' own scripts (the repository ignores *.js)
+!static/*.js
