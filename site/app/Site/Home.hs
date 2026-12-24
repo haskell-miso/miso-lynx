@@ -67,8 +67,8 @@ hero =
     , H.li_ [] [ H.span_ [ P.class_ "os os-harmony" ] [], "HarmonyOS" ]
     ]
   , H.p_ [ P.class_ "lede" ]
-    [ "Write a miso component. ", a lynxSite "LynxJS", " draws it with native views, on two threads. \
-      \The miso CLI builds it with MicroHs, so the whole toolchain is one binary." ]
+    [ "Native mobile apps in Haskell. Miso components render as native views on Android, iOS and HarmonyOS, \
+      \with your logic running on both the background and UI threads." ]
   , codeBlock Shell "" "curl -fsSL https://haskell-miso.org/download | sh\nmiso new my-app --template lynx"
   , H.div_ [ P.class_ "actions" ]
     [ H.a_ [ P.class_ "button primary", P.href_ "docs/quick-start/" ] [ "Quick start" ]
