@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v5
+     - uses: actions/checkout@v7
      - uses: haskell-miso/setup-miso@v1
        with:
          working-directory: examples
@@ -28,7 +28,7 @@ jobs:
   site:
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v5
+     - uses: actions/checkout@v7
      - uses: haskell-miso/setup-miso/emscripten@v1
      - uses: haskell-miso/setup-miso@v1
        with:
